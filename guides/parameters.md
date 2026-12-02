@@ -336,7 +336,7 @@ The daily penalty rate fee is charged to fixed interest rate borrowers who didn'
 
 For example, if your total debt after the maturity date is $100, and you pay 10 days later, the penalty fees will be $4.5 (0.45%\*10\*$100).
 
-### M. Supply Caps
+## M. Supply Caps
 
 Maximum total deposits per market on Base. Markets not listed have no cap.
 
