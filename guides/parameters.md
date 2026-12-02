@@ -10,6 +10,8 @@ $$
 
 $$\eta$$ the fraction of the total Variable Rate Pool deposits established as Liquidity Reserves can't be borrowed and will only be available for withdrawals.
 
+Exception: tokenized stock markets on Base (AAPLc, AMZNc, GOOGLc, METAc, MSFTc, MSTRc, NVDAc, SNDKc, SPCXc, TSLAc) use a reserve factor of 100%, so their deposits can't be borrowed. They are collateral-only markets.
+
 ## B. Treasury Fee
 
 The treasury fee refers to the percentage of interest rate charges paid by borrowers that the protocol retains for its treasury.
@@ -21,6 +23,12 @@ $$
 $$
 
 OP Mainnet Treasury multisig address: [https://optimistic.etherscan.io/address/0x23fd464e0b0ee21cedeb929b19cabf9bd5215019](https://optimistic.etherscan.io/address/0x23fd464e0b0ee21cedeb929b19cabf9bd5215019)
+
+* **Treasury Fee on Base**
+
+$$
+\begin{align*} \lambda_r = 20\% \end{align*}
+$$
 
 * **Treasury Fee on Ethereum Mainnet**
 
@@ -120,17 +128,6 @@ $$
 | $$k_{sigmoid}$$= | 2.500000000 |
 | $$α$$=           | 1.100000000 |
 
-* wstETH
-
-| Parameter        | Value       |
-| ---------------- | ----------- |
-| $$A$$=           | 1.9500e-02  |
-| $$B$$=           | 4.0000e-02  |
-| $$U_{max}$$=     | 1.300000000 |
-| $$U_{liq}0$$=    | 0.880000000 |
-| $$k_{sigmoid}$$= | 2.500000000 |
-| $$α$$=           | 1.100000000 |
-
 * **cbBTC**
 
 | Parameter        | Value       |
@@ -154,6 +151,23 @@ $$
 | $$U_{liq}0$$=    | 0.500000000 |
 | $$k_{sigmoid}$$= | 2.500000000 |
 | $$α$$=           | 1.250000000 |
+
+* **wARS**
+
+| Parameter        | Value       |
+| ---------------- | ----------- |
+| $$A$$=           | 2.5000e-01  |
+| $$B$$=           | 3.2000e-01  |
+| $$U_{max}$$=     | 1.450000000 |
+| $$U_{liq}0$$=    | 0.880000000 |
+| $$k_{sigmoid}$$= | 2.500000000 |
+| $$α$$=           | 0.417238978 |
+
+wARS also differs from the other markets in its fixed rate parameters: spread factor 0.10 (others 0.30), maturity speed 0.75 (others 0.50) and time preference 0.12 (others 0.20). It offers 7 fixed rate pools (USDC 10, the rest 3).
+
+* **Tokenized stocks** (AAPLc, AMZNc, GOOGLc, METAc, MSFTc, MSTRc, NVDAc, SNDKc, SPCXc, TSLAc)
+
+Not borrowable: reserve factor 100% and no fixed rate pools, so no interest rate curve applies.
 
 ## E. Ethereum Mainnet Interest Rate Curves
 
@@ -222,13 +236,25 @@ These parameters are utilized to calculate [the effective borrow interest rate](
 
 * Base
 
-| Asset  | Value |
-| ------ | ----- |
-| WETH   | 0.86  |
-| USDC   | 0.91  |
-| cbBTC  | 0.85  |
-| wstETH | 0.82  |
-| cbXRP  | 0.60  |
+| Asset  | Value                              |
+| ------ | ---------------------------------- |
+| WETH   | 0.86                               |
+| USDC   | 0.91                               |
+| cbBTC  | 0.85                               |
+| cbXRP  | 0.60                               |
+| wARS   | 0.91 (borrow only, not collateral) |
+| AAPLc  | 0.828                              |
+| AMZNc  | 0.81                               |
+| GOOGLc | 0.828                              |
+| METAc  | 0.792                              |
+| MSFTc  | 0.83                               |
+| MSTRc  | 0.67                               |
+| NVDAc  | 0.783                              |
+| SNDKc  | 0.55                               |
+| SPCXc  | 0.58                               |
+| TSLAc  | 0.72                               |
+
+wARS is flagged as non-collateral in the Auditor: it can be borrowed, but deposits of wARS add no borrowing power. Its adjust factor only applies to wARS debt.
 
 * Ethereum Mainnet
 
@@ -309,3 +335,21 @@ $$
 The daily penalty rate fee is charged to fixed interest rate borrowers who didn't pay their loans on time. This fee is charged daily after the maturity day.&#x20;
 
 For example, if your total debt after the maturity date is $100, and you pay 10 days later, the penalty fees will be $4.5 (0.45%\*10\*$100).
+
+### M. Supply Caps
+
+Maximum total deposits per market on Base. Markets not listed have no cap.
+
+| Asset  | Max supply       |
+| ------ | ---------------- |
+| cbXRP  | 11,000,000 cbXRP |
+| AAPLc  | 140 AAPLc        |
+| AMZNc  | 182 AMZNc        |
+| GOOGLc | 170 GOOGLc       |
+| METAc  | 80 METAc         |
+| MSFTc  | 97 MSFTc         |
+| MSTRc  | 531 MSTRc        |
+| NVDAc  | 325 NVDAc        |
+| SNDKc  | 61 SNDKc         |
+| SPCXc  | 340 SPCXc        |
+| TSLAc  | 127 TSLAc        |
